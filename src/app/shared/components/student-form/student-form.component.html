@@ -1,0 +1,48 @@
+<div class="card">
+    <div class="card-body">
+        <form [formGroup]="stdForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="fname">FIRST NAME</label>
+                <input type="text" class="form-control" formControlName="fname" id="fname">
+
+                <strong class="text-danger"
+                    *ngIf="formControl['fname'].touched && formControl['fname'].hasError('required')">
+                    First Name Is Required Field!!
+                </strong>
+            </div>
+
+            <div class="form-group">
+                <label for="lname">LAST NAME</label>
+                <input type="text" class="form-control" formControlName="lname" id="lname">
+                <strong class="text-danger"
+                    *ngIf="formControl['lname'].touched && formControl['lname'].hasError('required')">
+                    Last Name Is Required Field!!
+                </strong>
+            </div>
+            <div class="form-group">
+                <label for="email">EMAIL</label>
+                <input type="text" class="form-control" formControlName="email" id="email">
+                <strong class="text-danger"
+                    *ngIf="formControl['email'].touched && formControl['email'].hasError('required')">
+                    Email Is Required Field!!
+                </strong>
+            </div>
+            <div class="form-group">
+                <label for="contact">CONTACT</label>
+                <input type="text" class="form-control" formControlName="contact" id="contact">
+                <strong class="text-danger"
+                    *ngIf="formControl['contact'].touched && formControl['contact'].hasError('required')">
+                    Contact Is Required Field!!
+                </strong>
+
+            </div>
+
+            <button type="submit" mat-raised-button color="accent" *ngIf="!isInEditMode" class="w-100">Add
+                Student</button>
+            <button type="button" mat-raised-button color="accent" *ngIf="isInEditMode" class="w-100"
+                (click)="onUpdate()">Update Student</button>
+
+
+        </form>
+    </div>
+</div>

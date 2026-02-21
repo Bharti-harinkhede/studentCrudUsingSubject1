@@ -1,0 +1,14 @@
+ <p [innerHTML]="msg" *ngIf="msg ; else noMsg"></p>
+
+<ng-template #noMsg>
+<p>
+    Are You Sure You Want To REmove This?
+</p>
+</ng-template>
+
+<div class="d-flex justify-content-between">
+    <button 
+    mat-raised-button
+    color="primary" (click)="onClose(true)">YES</button>
+    <button color="warn" mat-raised-button (click)="onClose(false)">NO</button>
+</div>
